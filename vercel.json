@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/((?!logo\\.png|llms\\.txt|robots\\.txt|sitemap\\.xml).*)", "destination": "/index.html" }]
+}
