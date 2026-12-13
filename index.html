@@ -4,7 +4,7 @@
 <title>IMOSI – Institut Monseigneur Sikuli, Butembo</title>
 <meta name="description" content="Institut Monseigneur Sikuli (IMOSI), école secondaire à Butembo, Nord-Kivu, RDC. Options : Électronique, Construction, Chimie industrielle, Scientifique, Latin-philo.">
 <meta property="og:title" content="IMOSI – Institut Monseigneur Sikuli"><meta property="og:description" content="IMOSI en marche vers l'excellence"><meta property="og:type" content="website">
-<link rel="icon" href="/logo.png">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Institut Monseigneur Sikuli","alternateName":"IMOSI","slogan":"IMOSI en marche vers l'excellence","description":"École secondaire de Butembo (RDC) : Électronique, Construction, Chimie industrielle, Scientifique, Latin-philo.","address":{"@type":"PostalAddress","streetAddress":"Cellule Mahamba, quartier Buinyole, commune Kimemi","addressLocality":"Butembo","addressRegion":"Nord-Kivu","addressCountry":"CD"}}</script>
 <style>
@@ -35,7 +35,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px
 footer{background:var(--b);color:#dbe7fb;font-size:14px}footer .w{padding:20px 16px}
 </style></head>
 <body>
-<header><div class="bar"><a class="brand" href="/" data-l><img src="/logo.png" alt="" onerror="this.remove()">IMOSI</a><nav id="nav"></nav></div></header>
+<header><div class="bar"><a class="brand" href="#/" data-l><img src="logo.png" alt="" onerror="this.remove()">IMOSI</a><nav id="nav"></nav></div></header>
 <main id="app"></main>
 <noscript><p>Institut Monseigneur Sikuli (IMOSI), école secondaire à Butembo, Nord-Kivu, RDC. Options : Électronique, Construction, Chimie industrielle, Scientifique, Latin-philo. Devise : Fiat Voluntas tua.</p></noscript>
 <footer><div class="w"><b>Institut Monseigneur Sikuli (IMOSI)</b><br><span id="fa"></span><br>Fiat Voluntas tua</div></footer>
@@ -58,10 +58,10 @@ const STAFF=[D,SE,RC,AT,ED];
 const R={directeur:'Directeur',secretaire:'Secrétaire',responsable_communication:'Resp. communication',administrateur_technique:'Admin. technique',editeur:'Éditeur',parent:'Parent',eleve:'Élève'};
 const isStaff=()=>roles.some(r=>STAFF.includes(r));
 async function setUser(u){me=u||null;roles=[];if(me){const[r,p]=await Promise.all([sb.from('user_roles').select('role').eq('user_id',me.id),sb.from('profiles').select('active').eq('id',me.id).maybeSingle()]);roles=(r.data||[]).map(x=>x.role);if(p.data&&p.data.active===false){await sb.auth.signOut();me=null;roles=[]}}}
-const nv=p=>{history.pushState(null,'','/'+p.replace(/^\//,''));go()};
+const nv=p=>{const h='#/'+p.replace(/^\//,'');location.hash===h?go():location.hash=h};
 const NAV=[['','home'],['ecole','about'],['options','opts'],['actualites','news'],['evenements','events'],['galerie','gallery'],['inscription','reg'],['contact','contact']];
 function head(r){$('#fa').textContent=t('addr');document.documentElement.lang=lang;
-$('#nav').innerHTML=NAV.map(([p,k])=>`<a href="/${p}" data-l class="${p===r?'on':''}">${t(k)}</a>`).join('')+(me?`<a href="/${isStaff()?'admin':'espace'}" data-l class="${r==='admin'||r==='espace'?'on':''}">${t(isStaff()?'admin':'space')}</a><button data-c="out">${t('logout')}</button>`:`<a href="/connexion" data-l class="${r==='connexion'?'on':''}">${t('login')}</a>`)+`<button data-c="lang">${lang==='fr'?'EN':'FR'}</button>`;
+$('#nav').innerHTML=NAV.map(([p,k])=>`<a href="#/${p}" data-l class="${p===r?'on':''}">${t(k)}</a>`).join('')+(me?`<a href="#/${isStaff()?'admin':'espace'}" data-l class="${r==='admin'||r==='espace'?'on':''}">${t(isStaff()?'admin':'space')}</a><button data-c="out">${t('logout')}</button>`:`<a href="#/connexion" data-l class="${r==='connexion'?'on':''}">${t('login')}</a>`)+`<button data-c="lang">${lang==='fr'?'EN':'FR'}</button>`;
 const n=NAV.find(x=>x[0]===r);document.title=(n&&n[0]?t(n[1])+' – ':'')+'IMOSI – Institut Monseigneur Sikuli, Butembo'}
 const card=(x,k)=>`<article class="c">${x.image_url?`<img src="${esc(x.image_url)}" alt="" loading="lazy">`:''}<h3>${L(x,'title')}</h3><time>${dt(x.published_at||x.created_at)}</time><p>${L(x,'body')}</p></article>`;
 const newsQ=n=>sb.from('news').select('*').eq('published',true).order('published_at',{ascending:false}).limit(n);
@@ -69,7 +69,7 @@ const evHtml=a=>a.map(x=>`<article class="c"><h3>${L(x,'title')}</h3><time>${dt(
 const evQ=()=>sb.from('events').select('*').eq('published',true).gte('starts_at',new Date(Date.now()-864e5).toISOString()).order('starts_at');
 const P={};
 P['']=async()=>{const[o,n]=await Promise.all([q(sb.from('options').select('*').order('position')),q(newsQ(3))]);
-return `<section class="hero"><div class="w"><p>${t('patron')}</p><h1>Fiat Voluntas tua</h1><p><b>${t('slogan')}</b></p><p>${t('addr')}</p><a class="btn" href="/inscription" data-l>${t('reg')}</a><a class="btn o" href="/options" data-l>${t('opts')}</a></div></section>
+return `<section class="hero"><div class="w"><p>${t('patron')}</p><h1>Fiat Voluntas tua</h1><p><b>${t('slogan')}</b></p><p>${t('addr')}</p><a class="btn" href="#/inscription" data-l>${t('reg')}</a><a class="btn o" href="#/options" data-l>${t('opts')}</a></div></section>
 <div class="w"><h2>${t('opts')}</h2><div class="g">${o.map(x=>`<div class="c"><h3>${L(x,'name')}</h3><p>${L(x,'description')}</p></div>`).join('')}</div></div>
 <div class="band"><div class="w"><h2>${t('latest')}</h2><div class="g">${n.map(card).join('')||empty()}</div></div></div>`};
 P.ecole=async()=>{const i=await q(sb.from('infrastructures').select('*').order('position'));
@@ -86,21 +86,22 @@ P.espace=async s=>{if(!me)return P.connexion();s=s||'annonces';let b;
 if(s==='annonces')b=(await q(sb.from('announcements').select('*').order('created_at',{ascending:false}).limit(50))).map(card).join('')||empty();
 else if(s==='evenements')b=evHtml(await q(evQ()));
 else{const n=await q(sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(50));b=n.map(x=>`<div class="c">${x.read?'':'<span class="dot"></span>'}<b>${esc(x.title)}</b> <time>${dt(x.created_at)}</time><p>${esc(x.body||'')}</p></div>`).join('')||empty();post=async()=>{await sb.from('notifications').update({read:true}).eq('user_id',me.id).eq('read',false)}}
-return `<div class="w"><h1>${t('spacet')}</h1><div class="tabs">${[['annonces','ann'],['evenements','events'],['notifications','notif']].map(([k,n])=>`<a href="/espace/${k}" data-l class="${k===s?'on':''}">${t(n)}</a>`).join('')}</div>${b}</div>`};
+return `<div class="w"><h1>${t('spacet')}</h1><div class="tabs">${[['annonces','ann'],['evenements','events'],['notifications','notif']].map(([k,n])=>`<a href="#/espace/${k}" data-l class="${k===s?'on':''}">${t(n)}</a>`).join('')}</div>${b}</div>`};
 const fld=(f,v)=>{const[n,l,y]=f,x=v?v[n]??'':'';
 if(y==='c')return `<label class="ck"><input type="checkbox" name="${n}" ${v?(x?'checked':''):'checked'}>${l}</label>`;
 if(y==='t')return `<label>${l}<textarea name="${n}" rows="4">${esc(x)}</textarea></label>`;
 if(y==='dt')return `<label>${l}<input type="datetime-local" name="${n}" required value="${x?new Date(new Date(x)-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16):''}"></label>`;
 if(y&&y[0]==='s')return `<label>${l}<select name="${n}">${y.slice(2).split('|').map(o=>`<option ${o===x?'selected':''}>${o}</option>`).join('')}</select></label>`;
+if(n==='image_url')return `<label>${l}<input type="file" accept="image/*" data-up="1"><input name="${n}" value="${esc(x)}" placeholder="https://..." ${y==='r'?'required':''}><small class="mut" data-st></small></label>`;
 return `<label>${l}<input name="${n}" value="${esc(x)}" ${y==='r'?'required':''}></label>`};
 const BI=[['title_fr','Titre (FR)','r'],['title_en','Title (EN)']];
 const TB={
-news:{n:'Actualités',r:[D,RC,ED],o:'published_at',f:[...BI,['body_fr','Texte (FR)','t'],['body_en','Text (EN)','t'],['image_url','Lien de l\'image'],['published','Publié','c']]},
+news:{n:'Actualités',r:[D,RC,ED],o:'published_at',f:[...BI,['body_fr','Texte (FR)','t'],['body_en','Text (EN)','t'],['image_url','Photo'],['published','Publié','c']]},
 events:{n:'Événements',r:[D,RC,ED],o:'starts_at',f:[...BI,['description_fr','Description (FR)','t'],['description_en','Description (EN)','t'],['location','Lieu'],['starts_at','Date et heure','dt'],['published','Publié','c']]},
 announcements:{n:'Annonces',r:[D,SE,RC],o:'created_at',f:[...BI,['body_fr','Texte (FR)','t'],['body_en','Text (EN)','t'],['audience','Public','s:tous|parents|eleves']]},
-gallery:{n:'Galerie',r:[D,RC],o:'created_at',f:[['caption_fr','Légende (FR)'],['caption_en','Caption (EN)'],['image_url','Lien de l\'image','r'],['published','Publié','c']]},
-options:{n:'Options',r:[D,ED,AT],o:'position',a:1,f:[['name_fr','Nom (FR)','r'],['name_en','Name (EN)'],['description_fr','Description (FR)','t'],['description_en','Description (EN)','t'],['image_url','Lien de l\'image']]},
-infrastructures:{n:'Infrastructures',r:[D,ED,AT],o:'position',a:1,f:[['name_fr','Nom (FR)','r'],['name_en','Name (EN)'],['description_fr','Description (FR)','t'],['description_en','Description (EN)','t'],['image_url','Lien de l\'image']]},
+gallery:{n:'Galerie',r:[D,RC],o:'created_at',f:[['caption_fr','Légende (FR)'],['caption_en','Caption (EN)'],['image_url','Photo','r'],['published','Publié','c']]},
+options:{n:'Options',r:[D,ED,AT],o:'position',a:1,f:[['name_fr','Nom (FR)','r'],['name_en','Name (EN)'],['description_fr','Description (FR)','t'],['description_en','Description (EN)','t'],['image_url','Photo']]},
+infrastructures:{n:'Infrastructures',r:[D,ED,AT],o:'position',a:1,f:[['name_fr','Nom (FR)','r'],['name_en','Name (EN)'],['description_fr','Description (FR)','t'],['description_en','Description (EN)','t'],['image_url','Photo']]},
 pre_inscriptions:{n:'Pré-inscriptions',r:[D,SE],v:async()=>{const d=await q(sb.from('pre_inscriptions').select('*').order('created_at',{ascending:false}));return d.map(x=>`<div class="c"><b>${esc(x.student_name)}</b> (${esc(x.option_slug||'')}), ${dt(x.created_at)}<br>${esc(x.parent_name)}, ${esc(x.parent_phone)} ${esc(x.parent_email||'')}<p>${esc(x.message||'')}</p><select data-chg="pre" data-id="${x.id}">${['nouveau','en_cours','accepte','refuse'].map(s=>`<option ${s===x.status?'selected':''}>${s}</option>`).join('')}</select></div>`).join('')||empty()}},
 contact_messages:{n:'Messages',r:[D,SE],v:async()=>{const d=await q(sb.from('contact_messages').select('*').order('created_at',{ascending:false}));return d.map(x=>`<div class="c"><b>${esc(x.name)}</b> ${esc(x.email||'')} ${esc(x.phone||'')} <time>${dt(x.created_at)}</time><p>${esc(x.message)}</p><label class="ck"><input type="checkbox" data-chg="msg" data-id="${x.id}" ${x.handled?'checked':''}>Traité</label></div>`).join('')||empty()}},
 users:{n:'Utilisateurs',r:[D],v:async()=>{const[p,r]=await Promise.all([q(sb.from('profiles').select('*').order('created_at')),q(sb.from('user_roles').select('*'))]);const o=Object.entries(R).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
@@ -110,8 +111,8 @@ async function crud(k){const c=TB[k],rows=await q(sb.from(k).select('*').order(c
 return `<form class="c" data-act="save" data-k="${k}" ${e?`data-id="${e.id}"`:''}>${c.f.map(f=>fld(f,e)).join('')}<button class="btn">${t('save')}</button>${e?`<button type="button" class="btn s" data-c="cancel">${t('cancel')}</button>`:''}</form>`+rows.map(r=>`<div class="row"><span>${esc(r.title_fr||r.name_fr||r.caption_fr||r.image_url)}</span><span><button class="btn s" data-c="edit" data-k="${k}" data-id="${r.id}">Modifier</button><button class="btn s" data-c="del" data-k="${k}" data-id="${r.id}">Supprimer</button></span></div>`).join('')}
 P.admin=async k=>{if(!me)return P.connexion();if(!isStaff())return `<div class="w err">${t('noacc')}</div>`;
 const ks=Object.keys(TB).filter(x=>TB[x].r.some(r=>roles.includes(r)));k=ks.includes(k)?k:ks[0];
-return `<div class="w"><h1>${t('admin')}</h1><p class="mut">${roles.map(r=>R[r]).join(', ')}</p><div class="tabs">${ks.map(x=>`<a href="/admin/${x}" data-l class="${x===k?'on':''}">${TB[x].n}</a>`).join('')}</div>${await (TB[k].v||(()=>crud(k)))()}</div>`};
-async function go(){const s=location.pathname.split('/').filter(Boolean),r=s[0]||'';post=null;head(r);$('#app').innerHTML='<div class="w mut">…</div>';
+return `<div class="w"><h1>${t('admin')}</h1><p class="mut">${roles.map(r=>R[r]).join(', ')}</p><div class="tabs">${ks.map(x=>`<a href="#/admin/${x}" data-l class="${x===k?'on':''}">${TB[x].n}</a>`).join('')}</div>${await (TB[k].v||(()=>crud(k)))()}</div>`};
+async function go(){const s=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean),r=s[0]||'';post=null;head(r);$('#app').innerHTML='<div class="w mut">…</div>';
 try{$('#app').innerHTML=await (P[r]||P[''])(s[1])}catch(e){$('#app').innerHTML='<div class="w err">'+esc(e.message)+'</div>'}
 post&&post();window.scrollTo(0,0)}
 const fd=f=>{const o={};[...f.elements].forEach(e=>{if(!e.name)return;o[e.name]=e.type==='checkbox'?e.checked:(e.value.trim()||null);if(e.type==='datetime-local'&&e.value)o[e.name]=new Date(e.value).toISOString()});return o};
@@ -139,9 +140,14 @@ async toggle(b){const{error}=await sb.from('profiles').update({active:b.dataset.
 const CH={
 async pre(e){const{error}=await sb.from('pre_inscriptions').update({status:e.value}).eq('id',e.dataset.id);toast(error?error.message:t('saved'),!!error)},
 async msg(e){const{error}=await sb.from('contact_messages').update({handled:e.checked}).eq('id',e.dataset.id);toast(error?error.message:t('saved'),!!error)}};
-document.addEventListener('click',async e=>{const a=e.target.closest('a[data-l]');if(a&&!e.metaKey&&!e.ctrlKey){e.preventDefault();return nv(a.getAttribute('href'))}const b=e.target.closest('[data-c]');if(b)await C[b.dataset.c](b)});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-c]');if(b)await C[b.dataset.c](b)});
 document.addEventListener('submit',async e=>{const f=e.target;if(!f.dataset.act)return;e.preventDefault();const bt=f.querySelector('button.btn');bt&&(bt.disabled=true);try{await A[f.dataset.act](f)}catch(x){toast(x.message,1)}bt&&(bt.disabled=false)});
-document.addEventListener('change',e=>{const x=e.target;if(x.dataset.chg)CH[x.dataset.chg](x)});
-window.addEventListener('popstate',go);
+async function upl(inp){const f=inp.files[0];if(!f)return;const lb=inp.parentNode,st=lb.querySelector('[data-st]'),url=lb.querySelector('input[name="image_url"]');st.textContent='Envoi en cours…';
+try{const bm=await createImageBitmap(f),sc=Math.min(1,1280/Math.max(bm.width,bm.height)),cv=document.createElement('canvas');cv.width=Math.round(bm.width*sc);cv.height=Math.round(bm.height*sc);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);
+const bl=await new Promise(r=>cv.toBlob(r,'image/jpeg',.8)),pa=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+const{error}=await sb.storage.from('images').upload(pa,bl,{contentType:'image/jpeg'});if(error)throw error;
+url.value=sb.storage.from('images').getPublicUrl(pa).data.publicUrl;st.textContent='Photo prête. Appuie sur Enregistrer.'}catch(e){st.textContent='';toast(e.message,1)}}
+document.addEventListener('change',e=>{const x=e.target;if(x.dataset.up)return upl(x);if(x.dataset.chg)CH[x.dataset.chg](x)});
+window.addEventListener('hashchange',go);
 (async()=>{const{data}=await sb.auth.getSession();await setUser(data.session&&data.session.user);go()})();
 </script></body></html>
