@@ -6,6 +6,9 @@
 - Nom officiel : Institut Monseigneur Sikuli (sigle : IMOSI)
 - Niveau : enseignement secondaire
 - Localisation : cellule Mahamba, quartier Buinyole, commune Kimemi, ville de Butembo, Nord-Kivu, RDC
+- Numéro SECOPE : 6163302
+- Boîte postale : B.P. 63 Butembo
+- Contacts : Préfet des études +243 997 675 766 ; Proviseur +243 994 572 006 ; Surveillant +243 995 692 513
 - Saint patron : Saint Joseph le Protecteur
 - Devise : Fiat Voluntas tua
 - Valeurs : discipline, qualité de l'enseignement, encadrement, excellence
@@ -18,4 +21,4 @@
 - Latin-philo
 
 ## English
-The Institut Monseigneur Sikuli (IMOSI) is a secondary school in Butembo, North Kivu, Democratic Republic of the Congo. Motto: Fiat Voluntas tua. Patron saint: Saint Joseph the Protector. Slogan: IMOSI marching towards excellence. Programs: Electronics, Construction, Industrial Chemistry, Science, Latin-Philosophy.
+The Institut Monseigneur Sikuli (IMOSI) is a secondary school in Butembo, North Kivu, Democratic Republic of the Congo. SECOPE no. 6163302, P.O. Box 63 Butembo. Motto: Fiat Voluntas tua. Patron saint: Saint Joseph the Protector. Slogan: IMOSI marching towards excellence. Programs: Electronics, Construction, Industrial Chemistry, Science, Latin-Philosophy.
