@@ -128,6 +128,7 @@ if(me&&!isStaff()){const r=await sb.from('notifications').select('id',{count:'ex
 post&&post();window.scrollTo(0,0)}
 const fd=f=>{const o={};[...f.elements].forEach(e=>{if(!e.name)return;o[e.name]=e.type==='checkbox'?e.checked:(e.value.trim()||null);if(e.type==='datetime-local'&&e.value)o[e.name]=new Date(e.value).toISOString()});return o};
 const CB=['news','events','gallery','announcements'];
+const notif=async id=>{for(let i=0;i<2;i++){const{error}=await sb.functions.invoke('notify-request',{body:{id}});if(!error)return;await new Promise(r=>setTimeout(r,1500))}};
 const A={
 async pre(f){const{error}=await sb.from('pre_inscriptions').insert(fd(f));error?toast(error.message,1):(toast(t('sent')),f.reset())},
 async msg(f){const{error}=await sb.from('contact_messages').insert(fd(f));error?toast(error.message,1):(toast(t('sent')),f.reset())},
@@ -135,7 +136,7 @@ async otp1(f){const o=fd(f),ok=await sb.rpc('can_login',{_email:o.email});if(ok.
 sessionStorage.setItem('em',o.email);const{error}=await sb.auth.signInWithOtp({email:o.email,options:{shouldCreateUser:true}});if(error)return toast(error.message,1);toast(t('codesent'));f.hidden=true;$('#f2').hidden=false},
 async otp2(f){const o=fd(f),{error}=await sb.auth.verifyOtp({email:sessionStorage.getItem('em'),token:o.code,type:'email'});if(error)return toast(t('badcode'),1);
 await sb.rpc('claim_role');await setUser((await sb.auth.getUser()).data.user);nv(isStaff()?'admin':'espace')},
-async acc(f){const{error}=await sb.from('access_requests').insert(fd(f));error?toast(error.message,1):(toast(t('accsent')),f.reset())},
+async acc(f){const o=fd(f);o.id=crypto.randomUUID();const{error}=await sb.from('access_requests').insert(o);if(error)return toast(error.message,1);toast(t('accsent'));f.reset();notif(o.id)},
 async hist(f){const{error}=await sb.from('site_settings').upsert({key:'historique',...fd(f)});toast(error?error.message:t('saved'),!!error)},
 async login(f){const o=fd(f),{error}=await sb.auth.signInWithPassword(o);if(error)return toast(t('bad'),1);await setUser((await sb.auth.getUser()).data.user);nv(isStaff()?'admin':'espace')},
 async save(f){const k=f.dataset.k,id=f.dataset.id,o=fd(f);
@@ -152,7 +153,7 @@ cancel(){edit=null;go()},
 async del(b){if(!confirm('Supprimer ?'))return;const{error}=await sb.from(b.dataset.k).delete().eq('id',b.dataset.id);error?toast(error.message,1):go()},
 async addrole(b){const{error}=await sb.from('user_roles').insert({user_id:b.dataset.u,role:$('#r'+b.dataset.u).value});error?toast(error.message,1):go()},
 async delrole(b){const{error}=await sb.from('user_roles').delete().eq('id',b.dataset.id);error?toast(error.message,1):go()},
-async decide(b){const{error}=await sb.rpc('decide_request',{_id:b.dataset.id,_accept:b.dataset.a==='1'});error?toast(error.message,1):(toast(t('saved')),go())},
+async decide(b){const{error}=await sb.rpc('decide_request',{_id:b.dataset.id,_accept:b.dataset.a==='1'});error?toast(error.message,1):(toast(t('saved')),notif(b.dataset.id),go())},
 async toggle(b){const{error}=await sb.from('profiles').update({active:b.dataset.a!=='true'}).eq('id',b.dataset.u);error?toast(error.message,1):go()}};
 const CH={
 async pref(){const{error}=await sb.rpc('set_notify',{_news:$('#pn').checked,_events:$('#pe').checked});toast(error?error.message:t('saved'),!!error)},
